@@ -1,0 +1,39 @@
+# 1. Armazena os preços de cada categoria de produto em um dicionário
+precos_produtos = {
+    "Eletrônicos": 1200.00,  # Preço por unidade
+    "Livros": 45.00,         # Preço por unidade
+    "Itens de Decoração": 80.00   # Preço por unidade
+}
+
+# Quantidades compradas por Maria
+quantidades_maria = {
+    "Eletrônicos": 2,
+    "Livros": 3,
+    "Itens de Decoração": 1
+}
+
+# 2. Calcula o custo total da compra de Maria
+# Inicializa o valor total da compra
+custo_total = 0.0
+
+# Calcula o custo total iterando sobre os itens comprados
+# A estrutura de controle 'for' é usada para processar cada categoria de produto
+for categoria, quantidade in quantidades_maria.items():
+    # Obtém o preço unitário da categoria no dicionário de preços
+    preco_unitario = precos_produtos[categoria]
+    
+    # Calcula o custo parcial (preço * quantidade)
+    custo_parcial = preco_unitario * quantidade
+    
+    # Adiciona o custo parcial ao custo total
+    custo_total += custo_parcial
+
+# 3. Mostra na tela o valor final que Maria deve pagar.
+# Usando f-string para uma formatação clara e exibição com duas casas decimais
+print("--- Detalhes da Compra ---")
+print(f"Eletrônicos: {quantidades_maria['Eletrônicos']} x R$ {precos_produtos['Eletrônicos']:.2f} = R$ {precos_produtos['Eletrônicos'] * quantidades_maria['Eletrônicos']:.2f}")
+print(f"Livros: {quantidades_maria['Livros']} x R$ {precos_produtos['Livros']:.2f} = R$ {precos_produtos['Livros'] * quantidades_maria['Livros']:.2f}")
+print(f"Itens de Decoração: {quantidades_maria['Itens de Decoração']} x R$ {precos_produtos['Itens de Decoração']:.2f} = R$ {precos_produtos['Itens de Decoração'] * quantidades_maria['Itens de Decoração']:.2f}")
+print("--------------------------")
+print(f"O valor final que Maria deve pagar é: R$ {custo_total:.2f}")
+print("--------------------------")
